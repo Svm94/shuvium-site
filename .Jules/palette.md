@@ -1,3 +1,7 @@
 ## 2025-04-08 - Custom UI Toggle Group Accessibility
 **Learning:** Custom UI toggle groups lacking native radio semantics require explicit structural and state annotations to be accessible. Specifically, they must be wrapped in a container with `role="group"` and an `aria-label`, interactive elements must use `aria-pressed` to indicate their current state, and `focus-visible` utility classes should be included to support keyboard navigation explicitly.
 **Action:** When creating custom toggle groups or segmented controls, always apply `role="group"`, an appropriate `aria-label`, `aria-pressed` for active states, and `focus-visible` classes for keyboard users.
+
+## 2024-05-21 - Added Bypass Block Pattern
+**Learning:** Adding a globally accessible 'Skip to content' link early in the DOM is critical for keyboard navigation. However, manually adding it to every page can be error-prone and clutter the components. Wrapping routes with a layout component (`RootLayout` via `react-router-dom`) is a scalable pattern. CSS transforms (`-translate-y-[200%]`) provide a smooth visual transition over using `top` positional toggles when the element receives focus. The target main container must have `tabIndex={-1}` to appropriately receive focus programmatically while preventing it from interfering with regular tab flow.
+**Action:** Use a layout wrapper component in React Router for global bypass links, animate with CSS transforms for performance and aesthetics, and always pair it with a focusable `main-content` target.
