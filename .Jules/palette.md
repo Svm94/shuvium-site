@@ -1,3 +1,7 @@
 ## 2025-04-08 - Custom UI Toggle Group Accessibility
 **Learning:** Custom UI toggle groups lacking native radio semantics require explicit structural and state annotations to be accessible. Specifically, they must be wrapped in a container with `role="group"` and an `aria-label`, interactive elements must use `aria-pressed` to indicate their current state, and `focus-visible` utility classes should be included to support keyboard navigation explicitly.
 **Action:** When creating custom toggle groups or segmented controls, always apply `role="group"`, an appropriate `aria-label`, `aria-pressed` for active states, and `focus-visible` classes for keyboard users.
+
+## 2025-04-09 - Bypass Blocks and Smooth Skip Link Transitions
+**Learning:** For bypass blocks (skip-to-content links), toggling positional values like `top` or `left` can cause visually abrupt layout shifts when the link receives focus. Using CSS transforms (e.g., `-translate-y-full` to `translate-y-0`) provides a much smoother visual transition, enhancing the micro-UX for keyboard users while maintaining strict accessibility standards. The target main container must also have a matching ID, `tabIndex={-1}`, and `focus-visible:outline-none` so it properly receives keyboard focus without adding an unsightly permanent ring.
+**Action:** When implementing skip links, always prefer CSS transforms for the hidden-to-visible state change instead of positional shifts. Ensure the main layout component wraps content in an accessible `<main>` container configured to accept programmatic focus securely.
