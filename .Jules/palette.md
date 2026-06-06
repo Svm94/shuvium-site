@@ -1,3 +1,7 @@
-## 2025-04-08 - Custom UI Toggle Group Accessibility
-**Learning:** Custom UI toggle groups lacking native radio semantics require explicit structural and state annotations to be accessible. Specifically, they must be wrapped in a container with `role="group"` and an `aria-label`, interactive elements must use `aria-pressed` to indicate their current state, and `focus-visible` utility classes should be included to support keyboard navigation explicitly.
-**Action:** When creating custom toggle groups or segmented controls, always apply `role="group"`, an appropriate `aria-label`, `aria-pressed` for active states, and `focus-visible` classes for keyboard users.
+## 2025-06-06 - Implement Skip to Content Link
+**Learning:** For a fully accessible SPA, implementing a 'Skip to Content' link is crucial to bypass repetitive navigation elements. We must target a \`<main id="main-content" tabIndex={-1}>\` element to ensure focus management works correctly without breaking the layout.
+**Action:** Adding a `RootLayout` that injects the skip link dynamically using react-router's `<Outlet/>`, preventing layout shifts and avoiding duplicated code in multiple pages.
+
+## 2025-06-06 - Appending to Journal
+**Learning:** We need to append to the journal instead of replacing it, so previous learnings are preserved.
+**Action:** Use `cat << 'EOF' >>` to append in bash commands going forward.
