@@ -1,3 +1,7 @@
 ## 2025-04-08 - Custom UI Toggle Group Accessibility
 **Learning:** Custom UI toggle groups lacking native radio semantics require explicit structural and state annotations to be accessible. Specifically, they must be wrapped in a container with `role="group"` and an `aria-label`, interactive elements must use `aria-pressed` to indicate their current state, and `focus-visible` utility classes should be included to support keyboard navigation explicitly.
 **Action:** When creating custom toggle groups or segmented controls, always apply `role="group"`, an appropriate `aria-label`, `aria-pressed` for active states, and `focus-visible` classes for keyboard users.
+
+## 2025-06-14 - Skip-to-Content Link Architecture
+**Learning:** When adding global app-level UI components (like skip links) in a React Router SPA, injecting them directly into individual pages causes duplication and layout instability. Additionally, skip links must use CSS transforms (`-translate-y-[200%]`) rather than toggling positional values for smoother focus transitions, and the target container requires `tabIndex={-1}` and `focus-visible:outline-none` to properly receive focus without permanent visual outlines.
+**Action:** Always implement global accessibility components in a wrapper layout (like `RootLayout` using `<Outlet />`). Use Tailwind CSS transforms for state toggling and explicitly style target container focus states.
