@@ -1,3 +1,7 @@
 ## 2025-04-08 - Custom UI Toggle Group Accessibility
 **Learning:** Custom UI toggle groups lacking native radio semantics require explicit structural and state annotations to be accessible. Specifically, they must be wrapped in a container with `role="group"` and an `aria-label`, interactive elements must use `aria-pressed` to indicate their current state, and `focus-visible` utility classes should be included to support keyboard navigation explicitly.
 **Action:** When creating custom toggle groups or segmented controls, always apply `role="group"`, an appropriate `aria-label`, `aria-pressed` for active states, and `focus-visible` classes for keyboard users.
+
+## 2024-06-16 - Add Skip to Content Link Accessibility Pattern
+**Learning:** For Vite+React SPAs with locked viewports and heavy background styling, the standard method of placing a 'Skip to Content' link directly on `<body>` with absolute positioning can fail to appropriately frame and overlay nested root configurations (like `#root` wrappers). Additionally, utilizing top offset toggles can create jerky visual transitions compared to smooth CSS transforms.
+**Action:** Consistently employ a global `RootLayout` utilizing `react-router-dom`'s `<Outlet />` element to inject the skip link. Use CSS transforms (`-translate-y-[200%]` switching to `translate-y-4` on `focus-visible`) for smooth reveals, and ensure the target main content block possesses an explicit `id`, `tabIndex={-1}`, and `focus-visible:outline-none` to receive focus without creating a permanent, unsightly ring.
