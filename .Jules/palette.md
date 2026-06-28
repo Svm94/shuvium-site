@@ -1,3 +1,7 @@
 ## 2025-04-08 - Custom UI Toggle Group Accessibility
 **Learning:** Custom UI toggle groups lacking native radio semantics require explicit structural and state annotations to be accessible. Specifically, they must be wrapped in a container with `role="group"` and an `aria-label`, interactive elements must use `aria-pressed` to indicate their current state, and `focus-visible` utility classes should be included to support keyboard navigation explicitly.
 **Action:** When creating custom toggle groups or segmented controls, always apply `role="group"`, an appropriate `aria-label`, `aria-pressed` for active states, and `focus-visible` classes for keyboard users.
+
+## 2024-05-18 - Accessibility Standard (Bypass Blocks)
+**Learning:** Skip to content links are essential for keyboard navigation, allowing users to bypass repetitive global navigation elements. Implementing a visually hidden 'Skip to content' link that becomes visible on `focus-visible` using CSS transforms (`-translate-y-[200%]` and `translate-y-0`) ensures smooth focus transitions. The target main content container needs a matching ID, `tabIndex={-1}`, and `focus-visible:outline-none` so it properly receives keyboard focus without an unsightly permanent focus ring.
+**Action:** When adding global app-level UI components like skip links, use `src/layouts/RootLayout.tsx` wrapping the React Router routes using `<Outlet />`. Ensure the main layout correctly applies `flex-1` / `flex-grow` and viewport height configurations to prevent layout collapse.
