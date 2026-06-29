@@ -1,0 +1,4 @@
+💡 What: Added a "Skip to content" link at the very top of the DOM using a global `RootLayout`. The `<main>` content container has been given a matching ID (`#main-content`) and is focusable without a visible outline to support this bypass block seamlessly.
+🎯 Why: To provide an accessible bypass block so keyboard users and screen readers can skip over repetitive navigation and go directly to the primary content, aligning with WCAG 2.4.1 (Bypass Blocks).
+📸 Before/After: Visually invisible until focused by keyboard. Upon hitting 'Tab' immediately after page load, the skip link appears neatly at the top left of the screen with proper focus rings.
+♿ Accessibility: Supports `focus-visible` to keep UI clean for mouse users while providing excellent indication for keyboard navigators.
