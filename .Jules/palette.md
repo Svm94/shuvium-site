@@ -1,3 +1,7 @@
 ## 2025-04-08 - Custom UI Toggle Group Accessibility
 **Learning:** Custom UI toggle groups lacking native radio semantics require explicit structural and state annotations to be accessible. Specifically, they must be wrapped in a container with `role="group"` and an `aria-label`, interactive elements must use `aria-pressed` to indicate their current state, and `focus-visible` utility classes should be included to support keyboard navigation explicitly.
 **Action:** When creating custom toggle groups or segmented controls, always apply `role="group"`, an appropriate `aria-label`, `aria-pressed` for active states, and `focus-visible` classes for keyboard users.
+
+## 2025-06-30 - Layout Accessibility (Bypass Blocks) and Viewport Constraints
+**Learning:** When implementing a visually hidden "Skip to content" link (bypass block) for keyboard accessibility within a flex-column layout wrapper (e.g., `min-h-screen`), nested container components must explicitly use `flex-1` or `flex-grow` instead of `h-full`. This ensures nested route containers properly inherit the layout height and do not collapse while keeping the bypass block out of the normal document flow.
+**Action:** When adding global app-level accessibility features like skip links that rely on absolute positioning and focus-visible transforms, always wrap `<Outlet />` with a flex container. Consequently, ensure all nested page components apply `flex-1` instead of `h-full` to prevent layout collapse.
