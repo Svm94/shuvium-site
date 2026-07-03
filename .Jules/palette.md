@@ -1,3 +1,7 @@
 ## 2025-04-08 - Custom UI Toggle Group Accessibility
 **Learning:** Custom UI toggle groups lacking native radio semantics require explicit structural and state annotations to be accessible. Specifically, they must be wrapped in a container with `role="group"` and an `aria-label`, interactive elements must use `aria-pressed` to indicate their current state, and `focus-visible` utility classes should be included to support keyboard navigation explicitly.
 **Action:** When creating custom toggle groups or segmented controls, always apply `role="group"`, an appropriate `aria-label`, `aria-pressed` for active states, and `focus-visible` classes for keyboard users.
+
+## 2024-05-24 - Root Layout Bypass Block (Skip-to-Content)
+**Learning:** Adding skip-to-content links using transform `-translate-y-[200%]` to `translate-y-0` on `focus-visible` creates smoother visual transitions than toggling `top` positional values, while keeping the element available in the DOM for screen readers. Using `#root { height: 100%; display: flex; flex-direction: column; }` in a Vite React app ensures proper nested component flex layouts for the viewport.
+**Action:** When adding global app-level UI components (like skip links, headers, or footers), use `src/layouts/RootLayout.tsx` which wraps the React Router routes using `<Outlet />`. Apply `flex-1` to the `<Outlet />` wrapper container so full-height nested viewport layouts don't collapse.
