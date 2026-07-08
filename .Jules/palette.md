@@ -1,3 +1,7 @@
 ## 2025-04-08 - Custom UI Toggle Group Accessibility
 **Learning:** Custom UI toggle groups lacking native radio semantics require explicit structural and state annotations to be accessible. Specifically, they must be wrapped in a container with `role="group"` and an `aria-label`, interactive elements must use `aria-pressed` to indicate their current state, and `focus-visible` utility classes should be included to support keyboard navigation explicitly.
 **Action:** When creating custom toggle groups or segmented controls, always apply `role="group"`, an appropriate `aria-label`, `aria-pressed` for active states, and `focus-visible` classes for keyboard users.
+
+## 2023-10-25 - Skip-to-content Link and Viewport Heights
+**Learning:** When adding a global skip-to-content link using a global layout wrapper, existing absolute viewport constraints (e.g. `height: 100vh` on `body`) may cause nested flex containers to collapse if the root element does not propagate height. The target main container needs `id="main-content"`, `tabIndex={-1}`, and `focus-visible:outline-none` so it can receive focus without showing an unsightly outline.
+**Action:** Always ensure `#root` has `height: 100%; display: flex; flex-direction: column;` when relying on flex layout wrappers. Also, use `-translate-y-[200%]` for the skip link visually hidden state and `translate-y-0` on `focus-visible` for smoother transitions instead of positional properties like `top`.
