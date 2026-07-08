@@ -1,0 +1,16 @@
+## 💡 What
+Added a globally accessible "Skip to content" link that allows keyboard users and screen readers to bypass repetitive navigation elements. The link is visually hidden by default using `-translate-y-[200%]` and elegantly slides into view using `focus-visible:translate-y-0`. To support this, introduced a `RootLayout` component, set the main container with `id="main-content"`, `tabIndex={-1}`, and adjusted the global `#root` flex styling to prevent layout collapse.
+
+## 🎯 Why
+Keyboard-only users and screen reader users often have to tab through numerous navigational elements on every page load to reach the primary content. Providing a "Skip to content" link is a critical accessibility standard (WCAG 2.4.1 Bypass Blocks) that significantly reduces friction and improves the overall navigation experience.
+
+## 📸 Before/After
+- **Before:** Keyboard users had to tab sequentially through any elements preceding the main content. No visual indicator for bypassing.
+- **After:** Pressing 'Tab' immediately reveals a styled "Skip to content" link at the top-left, which when activated sets focus smoothly to the main content container without an unsightly permanent focus ring.
+
+## ♿ Accessibility
+- Added `RootLayout` with an anchor pointing to `#main-content`.
+- Main content container given `id="main-content"` and `tabIndex={-1}` so it can receive focus programmatically.
+- Used `focus-visible:outline-none` on the main container so the default focus ring doesn't persist undesirably when activated via the skip link.
+- Ensured transition animations using `translate-y` for a smoother visual experience compared to toggling `top` positional properties.
+- Logged new learnings regarding layout collapse in Vite React SPA applications when implementing global skip links in `.Jules/palette.md`.
